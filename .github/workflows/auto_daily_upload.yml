@@ -25,10 +25,12 @@ on:
         default: false
         type: boolean
 
-  # Optional fallback: GitHub's own scheduler (can be delayed 10-60 min under load).
-  # Uncomment if you don't want to use cron-job.org.
-  # schedule:
-  #   - cron: '0 13 * * *'   # 13:00 UTC every day
+  # Daily schedule, times in UTC: 09:00, 14:00 and 19:00 India time.
+  # GitHub can start these 10-60 min late under load.
+  schedule:
+    - cron: '30 3 * * *'
+    - cron: '30 8 * * *'
+    - cron: '30 13 * * *'
 
 concurrency:
   group: daily-video-upload
@@ -218,7 +220,7 @@ jobs:
           # TikTok (optional, needs an audited TikTok developer app)
           TIKTOK_CLIENT_KEY:    ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
-          IN_CHANNEL:   ${{ github.event.inputs.channel }}
+          IN_CHANNEL:   ${{ github.event_name == 'schedule' && 'Hindu Folklore' || github.event.inputs.channel }}
           IN_SKIP:      ${{ github.event.inputs.skip_channels }}
           IN_NO_UPLOAD: ${{ github.event.inputs.no_upload }}
         run: |
