@@ -271,7 +271,8 @@ async def process_scene(
             hook_boost = bool(video_cfg.get("hook_boost", True))
             force_motion = "fast_push_in" if (scene_no == 1 and hook_boost) else ""
             motion = select_motion(scene_no, frames, fps, energy=energy,
-                                   ss=supersample, force=force_motion)
+                                   ss=supersample, force=force_motion,
+                                   hint=getattr(scene, "motion", ""))
 
             # Per-mood cinematic grade (same mood groups as the music library)
             mood = resolve_mood(channel_name, config.get("pipeline", {}).get("music_mood", ""))

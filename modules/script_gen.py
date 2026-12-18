@@ -213,7 +213,7 @@ class Scene:
     scene_text: str
     image_prompt: str
     voice_text: str = ""
-    motion: str = "cinematic_push"
+    motion: str = ""
     duration: float = 2.0
     scene_energy: str = "medium"
     transition_to_next: str = ""
@@ -543,7 +543,7 @@ async def generate_script(
                 scene_text=scene_text,
                 image_prompt=str(s.get("image_prompt", "")),
                 voice_text=str(s.get("voice_text", "")).strip(),
-                motion=str(s.get("motion", "cinematic_push")),
+                motion=str(s.get("motion", "") or ""),
                 duration=_parse_duration(s.get("duration", 2.0)),
                 scene_energy=str(s.get("scene_energy", "medium")),
                 transition_to_next=str(s.get("transition_to_next", "")),

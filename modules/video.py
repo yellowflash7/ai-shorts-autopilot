@@ -75,6 +75,25 @@ MOTION_POOL = [
 
 _MOTION_BY_NAME = {m["desc"]: m for m in MOTION_POOL}
 
+# The script's per-scene `motion` keyword → a pool motion. Unknown or empty keywords
+# return "" and the energy pool decides, so the camera follows the scene when the script says how.
+MOTION_HINTS = [
+    ("push", "fast_push_in"), ("snap", "cinematic_snap_zoom_in"), ("zoom", "cinematic_snap_zoom_in"),
+    ("pull", "dramatic_pull_out_shake"), ("handheld", "handheld_camera_shake"), ("shake", "handheld_camera_shake"),
+    ("pan", "creepy_slow_pan"), ("breath", "breathing_zoom"), ("glide", "parallax_glide"),
+    ("parallax", "parallax_glide"), ("drift", "parallax_glide"), ("impact", "impact_thud"),
+    ("thud", "impact_thud"), ("crash", "crash_zoom_pulse"), ("pulse", "crash_zoom_pulse"),
+    ("heart", "intense_heartbeat"),
+]
+
+
+def motion_from_hint(hint: str) -> str:
+    h = str(hint or "").strip().lower()
+    for key, name in MOTION_HINTS:
+        if key in h:
+            return name
+    return ""
+
 # Per-mood cinematic color grades (channel identity — same mood groups as the
 # music library). colorbalance pushes shadows/mids/highs; eq sets the tone curve.
 MOOD_GRADES = {
@@ -150,11 +169,13 @@ def _normalize_energy(energy: str) -> str:
 
 
 def select_motion(scene_no: int, frames: int, fps: int, energy: str = "medium",
-                  ss: float = 2.0, force: str = "") -> dict:
+                  ss: float = 2.0, force: str = "", hint: str = "") -> dict:
     frames = max(frames, 2)
     frames15 = max(int(frames * 0.15), 1)
     if force and force in _MOTION_BY_NAME:
         m = _MOTION_BY_NAME[force]
+    elif motion_from_hint(hint):
+        m = _MOTION_BY_NAME[motion_from_hint(hint)]
     else:
         subset_names = ENERGY_MOTION[_normalize_energy(energy)]
         # Deterministic but well-scattered pick (stable across resume re-runs)

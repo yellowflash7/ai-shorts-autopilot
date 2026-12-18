@@ -51,11 +51,12 @@ SCENES
 - Re-hook lines sit in scenes 5, 9 and 13. Each is a short question or cliffhanger, and the next scene answers it at once.
 - voice_tone is one of: neutral, calm, somber, ominous, tense, urgent, intense, dramatic, awe, reverent, emotional. Scene 1 is "intense" or "awe". The biggest moment is "reverent" or "awe". Never use the same tone more than three scenes in a row.
 - emphasis_words are 1-3 words taken from that scene's scene_text.
-- motion is one of: zoom_in, zoom_out, pan_left, pan_right, static.
+- motion is a short keyword that matches the scene's action: push (a moment of arrival or revelation), pull (reveal the wider scene), shake (battle, anger, tension), pan (slow reveal of a place or idol), glide (calm, devotional moment), pulse (a sudden divine light), impact (a strike or a blow), heartbeat (suspense before the reveal).
 - duration is 2-4 seconds per scene.
 
 IMAGE PROMPTS
 - Style: traditional devotional painting, temple carving, or painted scroll. Warm colour, rich detail, mandala-like borders where they fit.
+- Each image_prompt must show the exact subject named in that scene's scene_text: the god, the weapon, the place or the object from that sentence. Do not use a generic temple or a generic god if the scene names something specific.
 - Show gods, temples, weapons, lotus ponds, forests and skies. No photographic human faces. Gods are painted, never realistic people.
 - No gore, no graphic violence, no nudity, no disturbing imagery. Battles are shown with symbols, light and dust.
 - Vary shot type and lighting from the scene before.
