@@ -15,6 +15,7 @@ from modules.video import (
     mux_audio_video,
     render_motion_video,
     select_motion,
+    frame_for_portrait,
     tone_speed_factor,
 )
 from utils.database import Database
@@ -286,7 +287,7 @@ async def process_scene(
             fonts_dir = config.get("pipeline", {}).get("fonts_dir", "assets/fonts")
             silent_video = paths.silent_video_path(scene_no)
             await render_motion_video(
-                image_path=str(image_path),
+                image_path=frame_for_portrait(str(image_path)),
                 duration=render_duration,
                 zoom_expr=motion["zoom"],
                 x_expr=motion["x"],

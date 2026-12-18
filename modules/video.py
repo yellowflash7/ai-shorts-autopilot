@@ -87,6 +87,28 @@ MOTION_HINTS = [
 ]
 
 
+def frame_for_portrait(image_path: str, out_w: int = 1080, out_h: int = 1920) -> str:
+    """Square or landscape image → 9:16 frame with the whole picture kept.
+
+    The picture is shown at full width, centred; a blurred, darkened copy of
+    the same image fills the top and bottom. Portrait images are returned as is.
+    shortcut: blurred fill uses a plain stretch, not a content-aware fill, upgrade if bands look off
+    """
+    from PIL import Image, ImageEnhance, ImageFilter
+
+    src = Path(image_path)
+    im = Image.open(src).convert("RGB")
+    if im.width / im.height <= 0.6:  # already 9:16 (0.5625) or taller
+        return image_path
+    bg = im.resize((out_w, out_h), Image.BILINEAR).filter(ImageFilter.GaussianBlur(40))
+    bg = ImageEnhance.Brightness(bg).enhance(0.5)
+    fg_h = round(im.height * out_w / im.width)
+    bg.paste(im.resize((out_w, fg_h), Image.LANCZOS), (0, (out_h - fg_h) // 2))
+    out = src.with_name(src.stem + "_framed.jpg")
+    bg.save(out, quality=95)
+    return str(out)
+
+
 def motion_from_hint(hint: str) -> str:
     h = str(hint or "").strip().lower()
     for key, name in MOTION_HINTS:
