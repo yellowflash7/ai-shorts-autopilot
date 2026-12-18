@@ -87,7 +87,8 @@ jobs:
         run: |
           # The runner has no GPU — install the small CPU-only torch wheel first
           # so pip doesn't pull the 3-4GB CUDA build.
-          pip install --retries 10 --timeout 60 torch --index-url https://download.pytorch.org/whl/cpu
+          # shortcut: torch pinned to 2.5.1 because torch 2.16 breaks spacy-curated-transformers, upgrade when that package supports it
+          pip install --retries 10 --timeout 60 "torch==2.5.1" --index-url https://download.pytorch.org/whl/cpu
           pip install --retries 10 --timeout 60 -r requirements.txt
           python -m spacy download en_core_web_sm
 
