@@ -256,3 +256,13 @@ jobs:
       - name: Remove credential files
         if: always()
         run: rm -f config.yaml gemini_keys.txt google_service_account.json client_secrets.json youtube_*.json
+
+      # ── 8. Keep rendered videos for 3 days so they can be downloaded from the run page ──
+      - name: Save rendered videos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-videos-${{ github.run_id }}
+          path: /tmp/video_output
+          retention-days: 3
+          if-no-files-found: ignore
